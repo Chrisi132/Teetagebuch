@@ -1,6 +1,8 @@
 
 /* Grundeinstellungen */
 :root {
+    color-scheme: light;
+
     --background: #f5f3ed;
     --primary: #304d39;
     --secondary: #77966b;
