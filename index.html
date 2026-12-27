@@ -1,0 +1,1128 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0,
+               viewport-fit=cover">
+
+    <title>茶日記 – Teetagebuch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#304d39">
+
+    <link rel="apple-touch-icon"
+          href="icon-192.png">
+</head>
+
+<body>
+
+    <header>
+        <h1>茶日記</h1>
+        <p>Mein persönliches Teetagebuch</p>
+    </header>
+
+    <!-- Navigation -->
+    
+<nav class="main-navigation">
+
+    <button class="nav-button active"
+            data-page="collection">
+
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+            <path d="M20 4C8 3 3 9 5 16c2 6 14 5 15-12Z"/>
+            <path d="M4 21c3-6 7-10 12-13"/>
+        </svg>
+
+        <span>Teesammlung</span>
+
+    </button>
+
+    <button class="nav-button"
+            data-page="tasting">
+
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+            <circle cx="12" cy="14" r="8"/>
+            <path d="M12 14V9M9 2h6M12 2v4M18 7l2-2"/>
+        </svg>
+
+        <span>Verkostung</span>
+
+    </button>
+
+    <button class="nav-button"
+            data-page="journal">
+
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+            <path d="M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1
+                     3-2 6-3 10-1V4c-2-1-6-2-10 1Z"/>
+            <path d="M12 5v15"/>
+        </svg>
+
+        <span>Tagebuch</span>
+
+    </button>
+
+    <button class="nav-button"
+            data-page="analysis">
+
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+            <path d="M3 3v18h18"/>
+            <path d="m6 15 4-5 4 3 6-7"/>
+        </svg>
+
+        <span>Auswertung</span>
+
+    </button>
+
+    <button class="nav-button"
+            data-page="settings">
+
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 1v2M12 21v2M1 12h2M21 12h2
+                     M4 4l2 2M18 18l2 2
+                     M4 20l2-2M18 6l2-2"/>
+        </svg>
+
+        <span>Einstellungen</span>
+
+    </button>
+
+</nav>
+
+
+    <!-- Inhaltsbereiche -->
+    <main>
+
+        
+
+<section id="collection" class="card page active">
+
+    <div class="section-header">
+        <h2>Teesammlung</h2>
+
+        <button id="add-tea-button" class="primary-button">
+            + Tee hinzufügen
+        </button>
+    </div>
+
+    <form id="tea-form" hidden>
+
+        <!-- Allgemeine Angaben -->
+        <details class="form-group" open>
+            <summary>Allgemeine Angaben</summary>
+
+            <div class="form-content">
+
+                <label for="tea-name">Name des Tees *</label>
+                <input type="text" id="tea-name"
+                       name="name" required>
+
+                <label for="tea-type">Teekategorie *</label>
+                <select id="tea-type" name="type">
+                    <option>Grüntee</option>
+                    <option>Schwarztee</option>
+                    <option>Weißer Tee</option>
+                    <option>Gelber Tee</option>
+                    <option>Oolong</option>
+                    <option>Dunkler Tee</option>
+                    <option>Früchtetee</option>
+                    <option>Kräutertee</option>
+                    <option>Sonstiger Tee</option>
+                </select>
+
+                <label for="tea-subtype">Unterkategorie</label>
+                <input type="text" id="tea-subtype"
+                       name="subtype"
+                       placeholder="z. B. Gyokuro, Sencha">
+
+                <label for="tea-origin">Herkunftsland</label>
+                <input type="text" id="tea-origin"
+                       name="origin">
+
+                <label for="tea-region">Anbauregion</label>
+                <input type="text" id="tea-region"
+                       name="region"
+                       placeholder="z. B. Shizuoka">
+
+            </div>
+        </details>
+
+        <!-- Anbau und Verarbeitung -->
+        <details class="form-group">
+            <summary>Anbau und Verarbeitung</summary>
+
+            <div class="form-content">
+
+                <label for="tea-cultivar">Cultivar</label>
+                <input type="text" id="tea-cultivar"
+                       name="cultivar"
+                       placeholder="z. B. Yabukita">
+
+                <label for="tea-steaming">Dämpfungsgrad</label>
+                <select id="tea-steaming" name="steaming">
+                    <option value="">Keine Angabe</option>
+                    <option>Asamushi</option>
+                    <option>Chumushi</option>
+                    <option>Fukamushi</option>
+                    <option>Tokumushi</option>
+                    <option>Nicht gedämpft</option>
+                    <option>Nicht zutreffend</option>
+                </select>
+
+                <label for="tea-shading">Beschattung (Tage)</label>
+                <input type="number" id="tea-shading"
+                       name="shading" min="0" step="1">
+
+                <label for="tea-harvest">Erntejahr</label>
+                <input type="number" id="tea-harvest"
+                       name="harvest" min="1900" step="1">
+
+                <label for="tea-picking">Pflückung</label>
+                <select id="tea-picking" name="picking">
+                    <option value="">Keine Angabe</option>
+                    <option>Erste Pflückung</option>
+                    <option>Zweite Pflückung</option>
+                    <option>Dritte Pflückung</option>
+                    <option>Vierte Pflückung</option>
+                    <option>Herbsternte</option>
+                </select>
+
+            </div>
+        </details>
+
+        <!-- Kauf und Bestand -->
+        <details class="form-group">
+            <summary>Kauf und Bestand</summary>
+
+            <div class="form-content">
+
+                <label for="tea-seller">Händler</label>
+                <input type="text" id="tea-seller"
+                       name="seller"
+                       placeholder="z. B. EdelTee">
+
+                <label for="tea-purchase-date">Kaufdatum</label>
+                <input type="date" id="tea-purchase-date"
+                       name="purchaseDate">
+
+                <label for="tea-weight">Kaufmenge (g)</label>
+                <input type="number" id="tea-weight"
+                       name="weight" min="0.1" step="0.1">
+
+                <label for="tea-stock">Restbestand (g)</label>
+                <input type="number" id="tea-stock"
+                       name="stock" min="0" step="0.001">
+
+<details class="form-group calibration-group">
+
+    <summary>Teelöffel kalibrieren</summary>
+
+    <div class="form-content">
+
+        <p class="form-hint">
+            Wiege mehrere gleichmäßig gefüllte
+            Teelöffel ab, um das durchschnittliche
+            Gewicht pro Teelöffel zu bestimmen.
+        </p>
+
+        <label for="calibration-spoons">
+            Anzahl Teelöffel
+        </label>
+
+        <input type="number"
+               id="calibration-spoons"
+               min="0.5" step="0.5">
+
+        <label for="calibration-weight">
+            Gemessenes Gesamtgewicht (g)
+        </label>
+
+        <input type="number"
+               id="calibration-weight"
+               min="0.01" step="0.01">
+
+        <button type="button"
+                id="calculate-calibration"
+                class="secondary-button">
+            Umrechnungsfaktor berechnen
+        </button>
+
+        <label for="tea-grams-per-spoon">
+            Gramm pro Teelöffel (g/TL)
+        </label>
+
+        <input type="number"
+               id="tea-grams-per-spoon"
+               name="gramsPerTeaspoon"
+               min="0.001" step="0.001">
+
+        <p id="calibration-result"
+           class="form-hint"></p>
+
+    </div>
+
+</details>
+
+
+                <label for="tea-price">Kaufpreis (€)</label>
+                <input type="number" id="tea-price"
+                       name="price" min="0" step="0.01">
+
+                <label for="tea-url">Produktlink</label>
+                <input type="url" id="tea-url"
+                       name="url" placeholder="https://...">
+
+            </div>
+        </details>
+
+        <!-- Zubereitungsempfehlung -->
+        <details class="form-group">
+            <summary>Zubereitungsempfehlung</summary>
+
+            <div class="form-content">
+
+                <label for="tea-brew-weight">Teemenge (g)</label>
+                <input type="number" id="tea-brew-weight"
+                       name="brewWeight" min="0.1" step="0.1">
+
+                <label for="tea-brew-water">Wassermenge (ml)</label>
+                <input type="number" id="tea-brew-water"
+                       name="brewWater" min="1" step="1">
+
+                <label for="tea-brew-temperature">
+                    Temperatur (°C)
+                </label>
+                <input type="number" id="tea-brew-temperature"
+                       name="brewTemperature"
+                       min="0" max="100" step="1">
+
+                <label for="tea-brew-time">Ziehzeit (Sekunden)</label>
+                <input type="number" id="tea-brew-time"
+                       name="brewTime" min="1" step="1">
+
+                <label for="tea-brew-notes">
+                    Weitere Zubereitungshinweise
+                </label>
+                <textarea id="tea-brew-notes"
+                          name="brewNotes" rows="3"></textarea>
+
+            </div>
+        </details>
+
+        <!-- Weitere Informationen -->
+        <details class="form-group">
+            <summary>Weitere Informationen</summary>
+
+            <div class="form-content">
+
+                <label for="tea-notes">Allgemeine Notizen</label>
+                <textarea id="tea-notes"
+                          name="notes" rows="5"
+                          placeholder="Besonderheiten des Tees...">
+                </textarea>
+
+            </div>
+        </details>
+
+        <p class="form-hint">* Pflichtfelder</p>
+
+        <div class="form-actions">
+
+            <button type="submit"
+                    id="save-tea-button"
+                    class="primary-button">
+                Tee speichern
+            </button>
+
+            <button type="button"
+                    id="cancel-tea-button"
+                    class="secondary-button">
+                Abbrechen
+            </button>
+
+        </div>
+
+    </form>
+
+
+<!-- Suche und Filter der Teesammlung -->
+
+<div class="collection-controls">
+
+    <label for="tea-search" class="collection-label">
+        Teesuche
+    </label>
+
+    <div class="tea-search-row">
+
+        <input type="search"
+               id="tea-search"
+               placeholder="Name, Herkunft, Cultivar …"
+               autocomplete="off">
+
+        <button type="button"
+                id="clear-tea-search"
+                class="secondary-button"
+                aria-label="Suche löschen">
+            ×
+        </button>
+
+    </div>
+
+    <details class="form-group collection-filters">
+
+        <summary>Filter und Sortierung</summary>
+
+        <div class="form-content collection-filter-grid">
+
+            <div>
+
+                <label for="tea-filter-type">
+                    Teesorte
+                </label>
+
+                <select id="tea-filter-type">
+                    <option value="all">
+                        Alle Teesorten
+                    </option>
+                </select>
+
+            </div>
+
+            <div>
+
+                <label for="tea-filter-stock">
+                    Restbestand
+                </label>
+
+                <select id="tea-filter-stock">
+
+                    <option value="all">
+                        Alle Bestände
+                    </option>
+
+                    <option value="available">
+                        Verfügbar
+                    </option>
+
+                    <option value="low">
+                        Niedriger Bestand
+                    </option>
+
+                    <option value="empty">
+                        Aufgebraucht
+                    </option>
+
+                    <option value="unknown">
+                        Nicht erfasst
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label for="tea-sort">
+                    Sortierung
+                </label>
+
+                <select id="tea-sort">
+
+                    <option value="default">
+                        Bisherige Reihenfolge
+                    </option>
+
+                    <option value="name-asc">
+                        Name A–Z
+                    </option>
+
+                    <option value="name-desc">
+                        Name Z–A
+                    </option>
+
+                    <option value="stock-asc">
+                        Niedrigster Bestand
+                    </option>
+
+                    <option value="stock-desc">
+                        Höchster Bestand
+                    </option>
+
+                    <option value="price-asc">
+                        Niedrigster Kaufpreis
+                    </option>
+
+                    <option value="price-desc">
+                        Höchster Kaufpreis
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button type="button"
+                    id="reset-tea-filters"
+                    class="secondary-button">
+
+                Filter zurücksetzen
+
+            </button>
+
+        </div>
+
+    </details>
+
+    <p id="tea-filter-count"
+       class="form-hint"
+       aria-live="polite"></p>
+
+</div>
+
+
+    <div id="tea-list"></div>
+
+</section>
+
+
+
+       
+<section id="tasting" class="card page">
+
+    <h2>Verkostung</h2>
+
+    <!-- Neue Verkostung -->
+    <form id="tasting-form" class="tasting-form">
+
+        <label for="tasting-tea">Tee auswählen</label>
+        <select id="tasting-tea" required></select>
+
+        <div class="input-grid">
+
+            <div>
+                <label for="tasting-weight">Teemenge</label>
+                <input type="number" id="tasting-weight"
+                       min="0.1" step="0.1" required>
+            </div>
+
+            <div>
+                <label for="tasting-unit">Einheit</label>
+                <select id="tasting-unit">
+                    <option value="g">Gramm</option>
+                    <option value="TL">Teelöffel</option>
+                </select>
+            </div>
+
+        </div>
+
+        <label for="tasting-vessel">Teegeschirr</label>
+        <input type="text" id="tasting-vessel"
+               placeholder="z. B. Shiboridashi, Kaffeetasse">
+
+        <label for="tasting-water-type">Wasser</label>
+        <input type="text" id="tasting-water-type"
+               value="Leitungswasser">
+
+        <button type="submit" class="primary-button">
+            Verkostung beginnen
+        </button>
+
+    </form>
+
+    <!-- Laufende Verkostung -->
+    <div id="active-tasting" hidden>
+
+        <h3 id="active-tea-name"></h3>
+        <p id="active-tasting-info"></p>
+
+        <form id="infusion-form" class="tasting-form">
+
+            <h3 id="infusion-title">1. Aufguss</h3>
+
+            <div class="input-grid">
+
+                <div>
+                    <label for="infusion-temperature">
+                        Temperatur (°C)
+                    </label>
+                    <input type="number"
+                           id="infusion-temperature"
+                           min="0" max="100" step="1"
+                           required>
+                </div>
+
+                <div>
+                    <label for="infusion-water">
+                        Wasser (ml)
+                    </label>
+                    <input type="number"
+                           id="infusion-water"
+                           min="1" step="1" required>
+                </div>
+
+                <div>
+                    <label for="infusion-time">
+                        Ziehzeit (Sekunden)
+                    </label>
+                    <input type="number"
+                           id="infusion-time"
+                           min="1" step="1" required>
+                </div>
+
+            </div>
+
+            <!-- Timer -->
+            <div class="timer-container">
+
+                <div id="timer-display" role="timer">
+                    00:00
+                </div>
+
+                <p id="timer-status">Bereit</p>
+
+                <div class="timer-buttons">
+
+                    <button type="button"
+                            id="timer-start"
+                            class="primary-button">
+                        Start
+                    </button>
+
+                    <button type="button"
+                            id="timer-pause"
+                            class="secondary-button">
+                        Pause
+                    </button>
+
+                    <button type="button"
+                            id="timer-reset"
+                            class="secondary-button">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+            
+<!-- Geschmacksbewertung -->
+<details class="form-group">
+    <summary>Geschmacksprofil bewerten</summary>
+
+    <div class="form-content">
+
+        <p class="form-hint">
+            0 = nicht vorhanden, 10 = sehr intensiv.
+            Aktiviere nur die Eigenschaften,
+            die du bewerten möchtest.
+        </p>
+
+        <div id="taste-ratings"></div>
+
+        <label for="infusion-rating">
+            Persönliche Bewertung
+        </label>
+
+        <select id="infusion-rating">
+            <option value="">Nicht bewertet</option>
+            <option value="1">1 – Sehr schlecht</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5 – Mittelmäßig</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10 – Hervorragend</option>
+        </select>
+
+    </div>
+</details>
+
+            <label for="infusion-notes">
+                Geschmackseindrücke
+            </label>
+
+            <textarea id="infusion-notes" rows="5"
+                placeholder="Was schmeckst du bei diesem Aufguss?"></textarea>
+
+            <button type="submit"
+                    id="save-infusion-button"
+                    class="primary-button">
+                Aufguss speichern
+            </button>
+
+        </form>
+
+        <h3>Bisherige Aufgüsse</h3>
+        <div id="infusion-list"></div>
+
+        <div id="active-tasting-photos"></div>
+
+<!-- Gesamtbewertung der Verkostung -->
+<details id="review-group" class="form-group">
+
+    <summary>Gesamtbewertung der Verkostung</summary>
+
+    <div class="form-content tasting-form">
+
+        <p class="form-hint">
+            Alle Angaben sind freiwillig.
+            0 bedeutet nicht bewertet.
+        </p>
+
+        <div id="review-fields"></div>
+
+        <label for="review-favorite">
+            Lieblingsaufguss
+        </label>
+
+        <select id="review-favorite">
+            <option value="">Keine Angabe</option>
+        </select>
+
+        <label for="review-repurchase">
+            Würde ich diesen Tee erneut kaufen?
+        </label>
+
+        <select id="review-repurchase">
+            <option value="">Keine Angabe</option>
+            <option value="yes">Ja</option>
+            <option value="maybe">Vielleicht</option>
+            <option value="no">Nein</option>
+        </select>
+
+        <label for="review-notes">
+            Persönliches Fazit
+        </label>
+
+        <textarea id="review-notes"
+                  rows="5"
+                  placeholder="Wie hat dir die gesamte Verkostung gefallen?"></textarea>
+
+    </div>
+
+</details>
+<details class="form-group" open>
+
+
+
+    <summary>Bestandsberechnung</summary>
+
+    <div class="form-content">
+
+        <label class="stock-checkbox-label">
+
+            <input type="checkbox"
+                   id="deduct-stock" checked>
+
+            Verbrauch vom Bestand abziehen
+
+        </label>
+
+        <div id="manual-consumption-group" hidden>
+
+            <label for="manual-consumption">
+                Tatsächlicher Verbrauch (g)
+            </label>
+
+            <input type="number"
+                   id="manual-consumption"
+                   min="0.001" step="0.001">
+
+            <p class="form-hint">
+                Für diesen Tee ist kein
+                Umrechnungsfaktor hinterlegt.
+            </p>
+
+        </div>
+
+        <div id="stock-preview"></div>
+
+    </div>
+
+</details>
+
+        <button id="finish-tasting-button"
+                class="secondary-button">
+            Verkostung abschließen
+        </button>
+
+    </div>
+
+</section>
+
+
+        
+<section id="journal" class="card page">
+
+    <h2>Tagebuch</h2>
+
+    <div class="journal-filter">
+
+        <label for="journal-tea-filter">
+            Nach Tee filtern
+        </label>
+
+        <select id="journal-tea-filter">
+            <option value="">Alle Tees</option>
+        </select>
+
+    </div>
+
+    <p id="journal-count" class="collection-count"></p>
+
+    <div id="journal-list"></div>
+
+</section>
+
+
+       
+<section id="analysis" class="card page">
+
+    <h2>Auswertung</h2>
+
+    <div class="tasting-form">
+
+        <label for="analysis-tea">
+            Tee auswählen
+        </label>
+
+        <select id="analysis-tea"></select>
+
+        <label for="analysis-tasting">
+            Verkostung auswählen
+        </label>
+
+        <select id="analysis-tasting"></select>
+
+    </div>
+
+    <p id="analysis-message"></p>
+
+    <div id="analysis-result" hidden>
+
+        <h3 id="analysis-title"></h3>
+
+        <div id="analysis-stats"
+             class="analysis-stats">
+        </div>
+
+        <div id="analysis-review"></div>
+
+        <h3>Geschmacksentwicklung</h3>
+
+        <div id="analysis-chart"></div>
+
+        <div id="analysis-legend"
+             class="analysis-legend">
+        </div>
+
+    </div>
+    
+
+<!-- Vergleichende Auswertung -->
+<div id="comparison-section">
+
+    <h2>Geschmacksvergleich</h2>
+
+    <div class="tasting-form">
+
+        <label for="comparison-mode">
+            Vergleichsmodus
+        </label>
+
+        <select id="comparison-mode">
+
+            <option value="infusion">
+                Aufgüsse vergleichen
+            </option>
+
+            <option value="tasting">
+                Verkostungen vergleichen
+            </option>
+
+            <option value="tea">
+                Tees vergleichen
+            </option>
+
+        </select>
+
+        <label for="comparison-a"
+               class="comparison-label-a">
+            Vergleich A
+        </label>
+
+        <select id="comparison-a"></select>
+
+        <label for="comparison-b"
+               class="comparison-label-b">
+            Vergleich B
+        </label>
+
+        <select id="comparison-b"></select>
+
+    </div>
+
+    <p id="comparison-message"></p>
+
+    <div id="comparison-result" hidden>
+
+        <div id="comparison-radar"></div>
+
+        <div id="comparison-legend"></div>
+
+        <details class="form-group" open>
+
+            <summary>Zubereitung und Bewertung</summary>
+
+            <div class="form-content"
+                 id="comparison-summary">
+            </div>
+
+        </details>
+
+        <details class="form-group">
+
+            <summary>Detaillierter Zahlenvergleich</summary>
+
+            <div class="form-content"
+                 id="comparison-table">
+            </div>
+
+        </details>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<section id="settings" class="card page">
+
+    <h2>Einstellungen</h2>
+
+    <details class="form-group" open>
+
+        <summary>Datenbank</summary>
+
+        <div class="form-content">
+
+            <div id="database-stats"
+                 class="analysis-stats">
+            </div>
+
+        </div>
+
+    </details>
+
+    <details class="form-group" open>
+
+        <summary>Datensicherung</summary>
+
+        <div class="form-content">
+
+            <p>
+                Sichere deine gesamte Teesammlung,
+                Verkostungen und Geschmacksbewertungen.
+            </p>
+
+            <div class="backup-actions">
+
+                <button id="export-backup"
+                        class="primary-button">
+                    Datensicherung exportieren
+                </button>
+
+                <button id="import-backup"
+                        class="secondary-button">
+                    Datensicherung importieren
+                </button>
+
+                <input type="file"
+                       id="backup-file"
+                       accept=".json,application/json"
+                       hidden>
+
+            </div>
+
+            <p class="form-hint">
+                Beim Import werden die vorhandenen
+                Daten nach einer Sicherheitsabfrage
+                vollständig ersetzt.
+            </p>
+
+            <p id="backup-status"
+               role="status"></p>
+
+        </div>
+
+    </details>
+
+<!-- Timer und Signaltöne -->
+<details class="form-group" open>
+
+    <summary>Timer und Signaltöne</summary>
+
+    <div class="form-content sound-settings">
+
+        <label class="sound-checkbox-label">
+
+            <input type="checkbox"
+                   id="sound-enabled" checked>
+
+            Akustisches Timersignal aktivieren
+
+        </label>
+
+        <label for="sound-type">Signalton</label>
+
+        <select id="sound-type">
+
+            <option value="gong">Teegong</option>
+            <option value="bowl">Klangschale</option>
+            <option value="double">Doppelton</option>
+
+        </select>
+
+        <div class="volume-header">
+
+            <label for="sound-volume">Lautstärke</label>
+
+            <span id="sound-volume-value">50 %</span>
+
+        </div>
+
+        <input type="range"
+               id="sound-volume"
+               min="0"
+               max="100"
+               step="5"
+               value="50">
+
+        <button type="button"
+                id="sound-preview"
+                class="secondary-button">
+
+            Signalton anhören
+
+        </button>
+
+        <p id="sound-status"
+           class="form-hint"
+           role="status"></p>
+
+        <p class="form-hint">
+            Einstellungen werden automatisch gespeichert.
+        </p>
+
+    </div>
+
+</details>
+
+<!-- App- und Offline-Diagnose -->
+<details class="form-group" open>
+
+    <summary>App und Offline-Speicher</summary>
+
+    <div class="form-content">
+
+        <div id="pwa-diagnostics"></div>
+
+        <div class="pwa-actions">
+
+            <button type="button"
+                    id="pwa-check"
+                    class="secondary-button">
+
+                Status überprüfen
+
+            </button>
+
+            <button type="button"
+                    id="pwa-update"
+                    class="primary-button">
+
+                Nach Aktualisierungen suchen
+
+            </button>
+
+            <button type="button"
+                    id="pwa-rebuild"
+                    class="secondary-button">
+
+                Programmcache neu aufbauen
+
+            </button>
+
+        </div>
+
+        <p id="pwa-status"
+           role="status"></p>
+
+        <p class="form-hint">
+
+            Der Programmcache enthält ausschließlich
+            die Programmdateien.
+
+            Deine Tees, Verkostungen und Bewertungen
+            bleiben bei einer Aktualisierung erhalten.
+
+        </p>
+
+    </div>
+
+</details>
+
+    <details class="form-group">
+
+        <summary>Über die App</summary>
+
+        <div class="form-content">
+
+            <h3>茶日記</h3>
+
+            <p>Mein persönliches Teetagebuch</p>
+            <p id="app-version">Version wird ermittelt ...</p>
+            <p>Lokale Datenspeicherung mit IndexedDB</p>
+
+        </div>
+
+    </details>
+
+</section>
+
+
+    </main>
+
+    <script src="database.js"></script>
+    <script src="app.js"></script>
+    <script src="ratings.js"></script>
+    <script src="audio.js"></script>
+    <script src="stock.js"></script>
+    <script src="review.js"></script>
+    <script src="tasting.js"></script>
+    <script src="editor.js"></script>
+    <script src="journal.js"></script>
+    <script src="analysis.js"></script>
+    <script src="comparison.js"></script>
+    <script src="settings.js"></script>
+    <script src="photos.js"></script>
+    <script src="collection.js"></script>
+    <script src="pwa.js"></script>
+
+</body>
+</html>

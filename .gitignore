@@ -1,0 +1,24 @@
+
+# macOS Systemdateien
+.DS_Store
+
+# Lokale VS Code Einstellungen
+.vscode/
+
+# Persönliche Datensicherungen
+*.json
+!manifest.json
+
+# Backup-Verzeichnisse
+backup/
+backups/
+
+# Zugangsdaten
+.env
+.env.*
+*.pem
+*.key
+
+# Temporäre Dateien
+*.tmp
+*.log
