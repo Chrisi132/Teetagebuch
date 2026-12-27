@@ -310,7 +310,7 @@ function renderInfusions() {
 
         item.append(title, parameters, notes, createSavedRatings(infusion));
         
-        infusionItem.appendChild(
+        item.appendChild(
 
     createPhotoGroup(
 
