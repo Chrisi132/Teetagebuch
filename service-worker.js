@@ -3,7 +3,7 @@
 // Service Worker
 // ========================================
 
-const APP_VERSION = "0.14.4";
+const APP_VERSION = "0.15";
 
 const CACHE_PREFIX = "chanikki-";
 
@@ -295,4 +295,43 @@ async function sendWorkerStatus(event) {
             error: error.message
         });
     }
+}
+// ========================================
+// Automatische Aktualisierung übernehmen
+// ========================================
+
+self.addEventListener("message", event => {
+
+    if (event.data?.type !== "ACTIVATE_UPDATE") {
+        return;
+    }
+
+    event.waitUntil(activateRequestedUpdate(event));
+});
+
+async function activateRequestedUpdate(event) {
+
+    const windows = await self.clients.matchAll({
+        type: "window",
+        includeUncontrolled: true
+    });
+
+    const appWindows = windows.filter(client =>
+        client.url.startsWith(self.registration.scope)
+    );
+
+    // Keine anderen geöffneten App-Tabs unterbrechen
+    if (
+        appWindows.length !== 1 ||
+        appWindows[0].id !== event.source?.id
+    ) {
+
+        event.source?.postMessage({
+            type: "UPDATE_DEFERRED"
+        });
+
+        return;
+    }
+
+    await self.skipWaiting();
 }

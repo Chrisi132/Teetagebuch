@@ -782,3 +782,239 @@ async function initPwa() {
 }
 
 window.addEventListener("load", initPwa);
+
+// ========================================
+// Automatische App-Aktualisierung
+// ========================================
+
+let autoUpdateChecking = false;
+let autoUpdateRequested = false;
+let autoUpdateReloading = false;
+
+let lastAutoUpdateCheck = 0;
+
+const AUTO_UPDATE_INTERVAL = 5 * 60 * 1000;
+
+
+// ========================================
+// Prüfen, ob ein Neustart möglich ist
+// ========================================
+
+function canAutomaticallyUpdate() {
+
+    if (document.hidden) {
+        return false;
+    }
+
+    if (
+        activeTasting ||
+        tastingBusy ||
+        photoBusy ||
+        journalBusy ||
+        analysisBusy ||
+        pwaBusy
+    ) {
+        return false;
+    }
+
+    if (activeJournalEditor) {
+        return false;
+    }
+
+    const form = document.getElementById("tea-form");
+
+    if (form && !form.hidden) {
+        return false;
+    }
+
+    if (
+        document.querySelector("dialog[open]")
+    ) {
+        return false;
+    }
+
+    return true;
+}
+
+
+// ========================================
+// Wartende Aktualisierung aktivieren
+// ========================================
+
+function tryActivateUpdate(registration) {
+
+    if (
+        !registration?.waiting ||
+        !navigator.serviceWorker.controller ||
+        autoUpdateRequested ||
+        autoUpdateReloading ||
+        !canAutomaticallyUpdate()
+    ) {
+        return;
+    }
+
+    autoUpdateRequested = true;
+
+    registration.waiting.postMessage({
+
+        type: "ACTIVATE_UPDATE"
+
+    });
+
+    console.log(
+        "Automatische Aktualisierung angefordert."
+    );
+}
+
+
+// ========================================
+// Nach Aktualisierungen suchen
+// ========================================
+
+async function automaticUpdateCheck(force = false) {
+
+    if (
+        !navigator.onLine ||
+        document.hidden ||
+        autoUpdateChecking ||
+        autoUpdateRequested ||
+        autoUpdateReloading ||
+        pwaBusy
+    ) {
+        return;
+    }
+
+    autoUpdateChecking = true;
+
+    try {
+
+        const registration =
+            await navigator.serviceWorker.getRegistration();
+
+        if (!registration) {
+            return;
+        }
+
+        // Bereits heruntergeladene Version übernehmen
+        if (registration.waiting) {
+
+            tryActivateUpdate(registration);
+
+            return;
+        }
+
+        const now = Date.now();
+
+        if (
+            !force &&
+            now - lastAutoUpdateCheck <
+                AUTO_UPDATE_INTERVAL
+        ) {
+            return;
+        }
+
+        lastAutoUpdateCheck = now;
+
+        await registration.update();
+
+        tryActivateUpdate(registration);
+
+    } catch (error) {
+
+        console.log(
+            "Automatische Aktualisierungsprüfung:",
+            error.message
+        );
+
+    } finally {
+
+        autoUpdateChecking = false;
+    }
+}
+
+
+// ========================================
+// Automatische Aktualisierung initialisieren
+// ========================================
+
+function initAutomaticUpdates() {
+
+    if (!("serviceWorker" in navigator)) {
+        return;
+    }
+
+    navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => {
+
+            if (
+                !autoUpdateRequested ||
+                autoUpdateReloading
+            ) {
+                return;
+            }
+
+            autoUpdateReloading = true;
+
+            console.log(
+                "Neue Programmversion aktiv."
+            );
+
+            window.location.reload();
+        }
+    );
+
+    navigator.serviceWorker.addEventListener(
+        "message",
+        event => {
+
+            if (
+                event.data?.type === "UPDATE_DEFERRED"
+            ) {
+
+                autoUpdateRequested = false;
+
+                console.log(
+                    "Aktualisierung zurückgestellt."
+                );
+            }
+        }
+    );
+
+    // Bei Rückkehr zur App überprüfen
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (!document.hidden) {
+
+                automaticUpdateCheck();
+            }
+        }
+    );
+
+    // Bei wiederhergestellter Internetverbindung
+    window.addEventListener("online", () => {
+
+        automaticUpdateCheck(true);
+    });
+
+    // Regelmäßig prüfen, ob eine Aktualisierung
+    // übernommen werden kann
+    setInterval(() => {
+
+        automaticUpdateCheck();
+
+    }, 10000);
+
+    // Erste Prüfung nach dem App-Start
+    navigator.serviceWorker.ready.then(() => {
+
+        automaticUpdateCheck(true);
+    });
+}
+
+window.addEventListener(
+    "load",
+    initAutomaticUpdates
+);
