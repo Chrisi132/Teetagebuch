@@ -148,7 +148,22 @@ soundVolume.addEventListener(
 // ========================================
 
 async function prepareTimerAudio() {
+    // Timer auch im iPhone-Stummmodus hörbar machen
 
+if ("audioSession" in navigator) {
+
+    try {
+
+        navigator.audioSession.type = "playback";
+
+    } catch (error) {
+
+        console.warn(
+            "Audio Session nicht verfügbar.",
+            error
+        );
+    }
+}
     if (!audioSettings.enabled) {
         return false;
     }
