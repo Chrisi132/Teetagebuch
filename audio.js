@@ -328,7 +328,7 @@ function stopTimerSound() {
 
     // Gesamtlautstärke
     output.gain.value =
-        (audioSettings.volume / 100) * 0.35;
+        (audioSettings.volume / 100) * 1.00; // 0.35
 
     output.connect(teaAudioContext.destination);
 

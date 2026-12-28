@@ -217,6 +217,22 @@ function showActiveTasting() {
     resetCurrentInfusionPhoto();
 }
 
+// ========================================
+// Versehentliches Speichern durch Enter verhindern
+// ========================================
+
+infusionForm.addEventListener("keydown", event => {
+
+    if (
+        event.key === "Enter" &&
+        event.target.tagName === "INPUT" &&
+        event.target.type === "number"
+    ) {
+
+        event.preventDefault();
+    }
+});
+
 // Einzelnen Aufguss speichern
 infusionForm.addEventListener("submit", async event => {
 
