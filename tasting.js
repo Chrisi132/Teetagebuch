@@ -214,12 +214,22 @@ function showActiveTasting() {
     resetStockControls();
 
     renderActiveTastingPhotos();
+    resetCurrentInfusionPhoto();
 }
 
 // Einzelnen Aufguss speichern
 infusionForm.addEventListener("submit", async event => {
 
     event.preventDefault();
+
+if (photoBusy) {
+
+    alert(
+        "Bitte warte, bis das Foto verarbeitet wurde."
+    );
+
+    return;
+}
 
     if (tastingBusy || !activeTasting) {
         return;
@@ -231,22 +241,32 @@ infusionForm.addEventListener("submit", async event => {
         return;
     }
 
-    const infusion = {
+    
+const infusion = {
 
-        id: crypto.randomUUID(),
+    id: crypto.randomUUID(),
 
-        tastingId: activeTasting.id,
+    tastingId: activeTasting.id,
 
-        number: currentInfusions.length + 1,
+    number: currentInfusions.length + 1,
 
-        temperature: Number(infusionTemperature.value),
-        water: Number(infusionWater.value),
-        time: Number(infusionTime.value),
+    temperature: Number(infusionTemperature.value),
+    water: Number(infusionWater.value),
+    time: Number(infusionTime.value),
 
-        notes: infusionNotes.value.trim(),
-        ratings: getTasteRatings(),
-        personalRating: getPersonalRating()
-    };
+    notes: infusionNotes.value.trim(),
+
+    ratings: getTasteRatings(),
+
+    personalRating: getPersonalRating(),
+
+    photos: {
+
+        ...currentInfusionDraft.photos
+
+    }
+};
+
 
     setTastingBusy(true);
 
@@ -255,6 +275,8 @@ infusionForm.addEventListener("submit", async event => {
         await saveData("infusions", infusion);
 
         currentInfusions.push(infusion);
+
+        resetCurrentInfusionPhoto();
 
         infusionNotes.value = "";
 
@@ -353,8 +375,11 @@ finishTastingButton.addEventListener("click", async () => {
         return;
     }
 
-    if (infusionNotes.value.trim() ||
-        currentInfusions.length === 0) {
+   if (
+    infusionNotes.value.trim() ||
+    currentInfusions.length === 0 ||
+    Object.keys(currentInfusionDraft.photos).length > 0
+    ) {
 
         if (!confirm(
             "Verkostung ohne weiteren gespeicherten " +
@@ -516,10 +541,18 @@ function updateTimerDisplay() {
         String(seconds).padStart(2, "0");
 }
 
-// Timer zurücksetzen
-function resetTimer() {
+    // Timer zurücksetzen
 
-    stopTimerSound();
+    function resetTimer() {
+
+    if (typeof stopTimerSound === "function") {
+
+        stopTimerSound();
+
+    } else {
+
+        console.warn("Audio-Modul nicht verfügbar.");
+    }
 
     clearInterval(timerInterval);
 

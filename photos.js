@@ -319,7 +319,8 @@ function openPhotoViewer(photo, label) {
 function createPhotoField(
     storeName,
     record,
-    field
+    field,
+    savePhoto = saveRecordPhoto
 ) {
 
     const container = document.createElement("div");
@@ -481,7 +482,7 @@ function createPhotoField(
 
             const photo = await compressPhoto(file);
 
-            const photos = await saveRecordPhoto(
+            const photos = await savePhoto(
 
                 storeName,
 
@@ -572,7 +573,7 @@ function createPhotoField(
 
         try {
 
-            record.photos = await saveRecordPhoto(
+            record.photos = await savePhoto(
 
                 storeName,
 
@@ -635,21 +636,31 @@ function createPhotoField(
 // Fotogruppe erstellen
 // ========================================
 
+
+// ========================================
+// Fotogruppe erstellen
+// ========================================
+
 function createPhotoGroup(
     storeName,
     record,
-    fields
+    fields,
+    savePhoto = saveRecordPhoto,
+    groupTitle = "Fotos"
 ) {
 
-    const details = document.createElement("details");
+    const details =
+        document.createElement("details");
 
     details.className = "form-group photo-group";
 
-    const summary = document.createElement("summary");
+    const summary =
+        document.createElement("summary");
 
-    summary.textContent = "Fotos";
+    summary.textContent = groupTitle;
 
-    const content = document.createElement("div");
+    const content =
+        document.createElement("div");
 
     content.className = "form-content photo-grid";
 
@@ -658,12 +669,10 @@ function createPhotoGroup(
         content.appendChild(
 
             createPhotoField(
-
                 storeName,
-
                 record,
-
-                field
+                field,
+                savePhoto
             )
         );
     });
@@ -672,6 +681,7 @@ function createPhotoGroup(
 
     return details;
 }
+
 function renderActiveTastingPhotos() {
 
     const container = document.getElementById(
@@ -697,4 +707,99 @@ function renderActiveTastingPhotos() {
             tastingPhotoFields
         )
     );
+}
+
+
+// ========================================
+// Foto des aktuellen Aufgusses
+// ========================================
+
+let currentInfusionDraft = {
+
+    photos: {}
+
+};
+
+
+// ========================================
+// Foto vorübergehend speichern
+// ========================================
+
+async function saveDraftPhoto(
+    storeName,
+    recordId,
+    photoKey,
+    photo
+) {
+
+    const photos = {
+
+        ...currentInfusionDraft.photos
+
+    };
+
+    if (photo === null) {
+
+        delete photos[photoKey];
+
+    } else {
+
+        photos[photoKey] = photo;
+    }
+
+    currentInfusionDraft.photos = photos;
+
+    return photos;
+}
+
+
+// ========================================
+// Fotobereich des aktuellen Aufgusses
+// ========================================
+
+function renderCurrentInfusionPhoto() {
+
+    const container = document.getElementById(
+
+        "current-infusion-photo"
+    );
+
+    container.replaceChildren();
+
+    if (!activeTasting) {
+
+        return;
+    }
+
+    container.appendChild(
+
+        createPhotoGroup(
+
+            "infusions",
+
+            currentInfusionDraft,
+
+            infusionPhotoFields,
+
+            saveDraftPhoto,
+
+            "Foto des Aufgusses"
+        )
+    );
+}
+
+
+// ========================================
+// Foto für nächsten Aufguss zurücksetzen
+// ========================================
+
+function resetCurrentInfusionPhoto() {
+
+    currentInfusionDraft = {
+
+        photos: {}
+
+    };
+
+    renderCurrentInfusionPhoto();
 }
