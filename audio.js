@@ -296,7 +296,6 @@ function stopTimerSound() {
 // Signalton abspielen
 // ========================================
 
-function playTimerSound() {
 
     async function playTimerSound() {
 
