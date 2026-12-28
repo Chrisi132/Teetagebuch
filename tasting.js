@@ -569,13 +569,38 @@ function tickTimer() {
         document.querySelector(".timer-container")
             .classList.add("timer-finished");
 
-        playTimerSound();
+        if (audioSettings.enabled &&
+    audioSettings.volume > 0) {
+
+    Promise.race([
+
+        playTimerSound(),
+
+        new Promise(resolve => {
+            setTimeout(() => resolve(false), 1000);
+        })
+
+    ]).then(played => {
+
+        if (!played &&
+            timerStatus.textContent === "Aufguss fertig!") {
+
+            timerStatus.textContent =
+                "Aufguss fertig! – Ton nicht verfügbar";
+        }
+
+    }).catch(error => {
+
+        console.error("Timer-Audiofehler:", error);
+
+    });
+}
     }
 }
 
 // Timer starten
 document.getElementById("timer-start")
-    .addEventListener("click", () => {
+    .addEventListener("click", async () => {
 
         if (tastingBusy || timerDeadline !== null) {
             return;
@@ -590,7 +615,26 @@ document.getElementById("timer-start")
         }
         stopTimerSound();
 
-        prepareTimerAudio();
+if (audioSettings.enabled &&
+    audioSettings.volume > 0) {
+
+    const ready = await Promise.race([
+
+        prepareTimerAudio(),
+
+        new Promise(resolve => {
+            setTimeout(() => resolve(false), 500);
+        })
+
+    ]);
+
+    if (!ready) {
+
+        console.warn(
+            "Audio beim Timerstart nicht verfügbar."
+        );
+    }
+}
         timerDeadline =
             Date.now() + remainingMilliseconds;
 

@@ -298,6 +298,8 @@ function stopTimerSound() {
 
 function playTimerSound() {
 
+    async function playTimerSound() {
+
     if (!audioSettings.enabled ||
         audioSettings.volume === 0) {
 
@@ -307,9 +309,16 @@ function playTimerSound() {
     if (!teaAudioContext ||
         teaAudioContext.state !== "running") {
 
-        console.warn("AudioContext ist nicht aktiv.");
+        const ready = await prepareTimerAudio();
 
-        return false;
+        if (!ready) {
+
+            console.warn(
+                "AudioContext konnte nicht aktiviert werden."
+            );
+
+            return false;
+        }
     }
 
     stopTimerSound();
@@ -406,7 +415,7 @@ soundPreview.addEventListener("click", async () => {
 
     const ready = await prepareTimerAudio();
 
-    if (ready && playTimerSound()) {
+    if (ready && await playTimerSound()) {
 
         soundStatus.textContent =
             "Signalton wird abgespielt.";
