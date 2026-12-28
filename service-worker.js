@@ -3,7 +3,7 @@
 // Service Worker
 // ========================================
 
-const APP_VERSION = "0.16.2";
+const APP_VERSION = "0.17.1";
 
 const CACHE_PREFIX = "chanikki-";
 
@@ -38,6 +38,7 @@ const APP_FILES = [
     "./icon-512.png",
     "./photos.js",
     "./collection.js",
+    "./archive.js",
     "./pwa.js"
 
 ];

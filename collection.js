@@ -147,6 +147,13 @@ function getVisibleTeas() {
 
     const visible = teas.filter(tea => {
 
+        // Nur Tees des ausgewählten Bereichs anzeigen
+
+    if (isTeaArchived(tea) !== archiveView) {
+
+     return false;
+    }
+
         // Alle durchsuchbaren Eigenschaften
         const searchText = normalizeTeaSearch([
 
@@ -246,11 +253,17 @@ function getVisibleTeas() {
             break;
     }
 
+    const totalInView = teas.filter(
+
+    tea => isTeaArchived(tea) === archiveView
+
+).length;
+
     teaFilterCount.textContent =
 
-        visible.length + " von " +
+    visible.length + " von " +
 
-        teas.length + " Tees angezeigt";
+    totalInView + " Tees angezeigt";
 
     return visible;
 }

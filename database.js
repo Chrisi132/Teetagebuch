@@ -627,3 +627,83 @@ function saveRecordPhoto(
         };
     });
 }
+
+
+// ========================================
+// Archivierungsstatus eines Tees speichern
+// ========================================
+
+function saveTeaArchiveStatus(
+    teaId,
+    archived
+) {
+
+    return new Promise((resolve, reject) => {
+
+        const transaction =
+            db.transaction("teas", "readwrite");
+
+        const store =
+            transaction.objectStore("teas");
+
+        let customError = null;
+
+        transaction.oncomplete = () => {
+
+            resolve();
+        };
+
+        transaction.onerror = () => {
+
+            reject(transaction.error);
+        };
+
+        transaction.onabort = () => {
+
+            reject(
+
+                customError ||
+
+                transaction.error ||
+
+                new Error(
+                    "Archivierung abgebrochen."
+                )
+            );
+        };
+
+        const request = store.get(teaId);
+
+        request.onsuccess = () => {
+
+            const tea = request.result;
+
+            if (!tea) {
+
+                customError = new Error(
+                    "Tee wurde nicht gefunden."
+                );
+
+                transaction.abort();
+
+                return;
+            }
+
+            store.put({
+
+                ...tea,
+
+                archived: archived,
+
+                archivedAt: archived
+
+                    ? new Date().toISOString()
+
+                    : null,
+
+                updatedAt:
+                    new Date().toISOString()
+            });
+        };
+    });
+}

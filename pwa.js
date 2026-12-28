@@ -809,9 +809,11 @@ function canAutomaticallyUpdate() {
     if (
         activeTasting ||
         tastingBusy ||
+        teaOperationRunning ||
         photoBusy ||
         journalBusy ||
         analysisBusy ||
+        archiveBusy ||
         pwaBusy
     ) {
         return false;

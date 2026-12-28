@@ -64,7 +64,12 @@ function updateTastingTeaList() {
 
     tastingTea.appendChild(placeholder);
 
-    const sortedTeas = [...teas].sort((a, b) =>
+   const sortedTeas = teas
+
+    .filter(tea => !isTeaArchived(tea))
+
+    .sort((a, b) =>
+
         a.name.localeCompare(b.name, "de")
     );
 
@@ -406,6 +411,10 @@ finishTastingButton.addEventListener("click", async () => {
     }
     const usage = getStockConsumption();
 
+    const finishedTeaId = activeTasting.teaId;
+
+    const previousStock = usage.stock;
+
 if (
     deductStock.checked &&
     usage.stock !== null &&
@@ -484,6 +493,11 @@ await saveTastingWithStock(completedTasting);
         updateTastingTeaList();
 
         alert("Verkostung erfolgreich gespeichert.");
+
+        await offerTeaArchive(
+         finishedTeaId,
+        previousStock
+        );
 
     } catch (error) {
 

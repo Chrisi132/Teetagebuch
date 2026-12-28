@@ -138,6 +138,9 @@ teaForm.addEventListener("submit", async event => {
         tea => tea.id === editingTeaId
     );
 
+    // Bisherigen Bestand für Archivierungsprüfung merken
+    const previousStock = existingTea?.stock ?? null;
+
     // Tee-Objekt erstellen
     const tea = {
         ...existingTea,
@@ -169,6 +172,12 @@ teaForm.addEventListener("submit", async event => {
 
         closeTeaForm();
         renderTeas();
+
+        // Archivierung bei aufgebrauchtem Tee anbieten
+        await offerTeaArchive(
+         tea.id,
+        previousStock
+        );
 
     } catch (error) {
 
@@ -381,6 +390,8 @@ function createTeaDetails(tea) {
 // Teesammlung anzeigen
 function renderTeas() {
 
+    updateArchiveTabs();
+
     teaList.replaceChildren();
     
     const visibleTeas = getVisibleTeas();
@@ -391,17 +402,6 @@ function renderTeas() {
         return;
     }
 
-    // Anzahl der Tees anzeigen
-    const count = document.createElement("p");
-    count.className = "collection-count";
-    count.textContent = teas.length + " Tees in deiner Sammlung";
-
-    teaList.appendChild(count);
-
-    // Alphabetische Sortierung
-    const sortedTeas = [...teas].sort((a, b) =>
-        a.name.localeCompare(b.name, "de")
-    );
 
     if (visibleTeas.length === 0) {
 
@@ -506,6 +506,7 @@ function renderTeas() {
     createStockIndicator(tea),
     price,
     editButton,
+    createArchiveButton(tea),
     deleteButton,
     createTeaDetails(tea)
 );
@@ -538,13 +539,9 @@ async function initApp() {
         teas = await getAllData("teas");
 
         renderTeas();
-        await openDatabase();
-
-        teas = await getAllData("teas");
-
-        renderTeas();
 
         await initTasting();
+
         setTeaBusy(false);
 
         console.log("Datenbank erfolgreich geladen.");
