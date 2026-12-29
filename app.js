@@ -133,6 +133,15 @@ teaForm.addEventListener("submit", async event => {
 
     const values = Object.fromEntries(formData.entries());
 
+    // Unnötige Leerzeichen am Anfang und Ende entfernen
+    for (const key of Object.keys(values)) {
+
+    if (typeof values[key] === "string") {
+
+        values[key] = values[key].trim();
+    }
+    }
+
     // Vorhandenen Datensatz suchen
     const existingTea = teas.find(
         tea => tea.id === editingTeaId
