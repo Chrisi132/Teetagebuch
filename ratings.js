@@ -8,6 +8,7 @@ const tasteAttributes = [
     { key: "sweetness", label: "Süße" },
     { key: "umami", label: "Umami" },
     { key: "grass", label: "Grasnote" },
+    { key: "freshness", label: "Frische" },
     { key: "bitterness", label: "Bitterkeit" },
     { key: "astringency", label: "Herbe" },
     { key: "roast", label: "Röstnote" },
