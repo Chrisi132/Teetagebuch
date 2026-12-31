@@ -1854,3 +1854,81 @@ input[type="range"] {
         font-size: 14px;
     }
 }
+
+
+/* ========================================
+   Gesamtstatistik
+   ======================================== */
+
+.overall-water-card {
+
+    background-color: #e0e8dc;
+    border: 1px solid #d0ddca;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.overall-water-label {
+
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0 0 8px;
+}
+
+.overall-water-value {
+
+    color: var(--primary);
+    font-size: 36px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.overall-water-hint {
+
+    color: var(--text);
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+.overall-stat-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.overall-stat-grid > * {
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Smartphone */
+
+@media (max-width: 700px) {
+
+    .overall-water-card {
+        padding: 18px;
+    }
+
+    .overall-water-value {
+        font-size: 32px;
+    }
+
+    .overall-stat-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+}

@@ -95,8 +95,9 @@ async function loadAnalysis() {
             new Date(b.date) - new Date(a.date)
         );
 
-        updateAnalysisTeaList();
+        renderOverallStatistics();
 
+        updateAnalysisTeaList();
         updateComparisonOptions();
 
     } catch (error) {
@@ -656,4 +657,282 @@ function drawAnalysisChart(infusions) {
     });
 
     analysisChart.appendChild(svg);
+}
+
+
+// ========================================
+// Gesamtstatistik berechnen
+// ========================================
+
+function calculateOverallStatistics() {
+
+    const completedTastings =
+        analysisTastings.filter(
+            tasting => tasting.status === "completed"
+        );
+
+    // IDs abgeschlossener Verkostungen
+    const tastingIds = new Set(
+
+        completedTastings.map(
+            tasting => tasting.id
+        )
+    );
+
+    // Nur zugehörige Aufgüsse berücksichtigen
+    const infusions = analysisInfusions.filter(
+
+        infusion => tastingIds.has(
+            infusion.tastingId
+        )
+    );
+
+    // Gesamte Wassermenge berechnen
+    const totalWater = infusions.reduce(
+        (sum, infusion) => {
+
+            const water = Number(infusion.water);
+
+            return sum + (
+                Number.isFinite(water) && water > 0
+                    ? water
+                    : 0
+            );
+        },
+        0
+    );
+
+    // Verbrauchte Teeblätter berechnen
+    const totalTea = completedTastings.reduce(
+        (sum, tasting) => {
+
+            const grams = Number(
+                tasting.consumedGrams
+            );
+
+            return sum + (
+                Number.isFinite(grams) && grams > 0
+                    ? grams
+                    : 0
+            );
+        },
+        0
+    );
+
+    // Verkostungen mit mindestens einem Aufguss
+    const infusedTastingIds = new Set(
+
+        infusions.map(
+            infusion => infusion.tastingId
+        )
+    );
+
+    // Unterschiedliche probierte Tees zählen
+    const uniqueTeas = new Set(
+
+        completedTastings
+            .filter(tasting =>
+                infusedTastingIds.has(tasting.id)
+            )
+            .map(tasting => tasting.teaId)
+    );
+
+    const tastingCount =
+        completedTastings.length;
+
+    const infusionCount =
+        infusions.length;
+
+    const averageWater = tastingCount > 0
+
+        ? totalWater / tastingCount
+
+        : 0;
+
+    const averageInfusions = tastingCount > 0
+
+        ? infusionCount / tastingCount
+
+        : 0;
+
+    return {
+
+        totalWater: totalWater,
+
+        totalLiters: totalWater / 1000,
+
+        totalTea: totalTea,
+
+        tastingCount: tastingCount,
+
+        infusionCount: infusionCount,
+
+        uniqueTeaCount: uniqueTeas.size,
+
+        averageWater: averageWater,
+
+        averageInfusions: averageInfusions
+    };
+}
+
+// ========================================
+// Statistikwerte formatieren
+// ========================================
+
+function formatOverallNumber(value, decimals = 0) {
+
+    return value.toLocaleString("de-DE", {
+
+        minimumFractionDigits: decimals,
+
+        maximumFractionDigits: decimals
+    });
+}
+
+
+// ========================================
+// Gesamtstatistik anzeigen
+// ========================================
+
+function renderOverallStatistics() {
+
+    const container = document.getElementById(
+
+        "overall-statistics"
+    );
+
+    container.replaceChildren();
+
+    const stats = calculateOverallStatistics();
+
+
+    // ========================================
+    // Gesamte Wassermenge hervorheben
+    // ========================================
+
+    const waterCard =
+        document.createElement("div");
+
+    waterCard.className =
+        "overall-water-card";
+
+    const waterLabel =
+        document.createElement("p");
+
+    waterLabel.className =
+        "overall-water-label";
+
+    waterLabel.textContent =
+        "Aufgegossener Tee insgesamt";
+
+    const waterValue =
+        document.createElement("div");
+
+    waterValue.className =
+        "overall-water-value";
+
+    waterValue.textContent =
+
+        formatOverallNumber(
+
+            stats.totalLiters,
+
+            2
+
+        ) + " Liter";
+
+    const waterHint =
+        document.createElement("p");
+
+    waterHint.className =
+        "overall-water-hint";
+
+    waterHint.textContent =
+        "Seit Beginn deiner Aufzeichnungen";
+
+    waterCard.append(
+
+        waterLabel,
+
+        waterValue,
+
+        waterHint
+    );
+
+
+    // ========================================
+    // Weitere Statistiken
+    // ========================================
+
+    const grid =
+        document.createElement("div");
+
+    grid.className = "overall-stat-grid";
+
+    grid.append(
+
+        createStatCard(
+
+            "Verkostungen",
+
+            formatOverallNumber(
+                stats.tastingCount
+            )
+        ),
+
+        createStatCard(
+
+            "Aufgüsse",
+
+            formatOverallNumber(
+                stats.infusionCount
+            )
+        ),
+
+        createStatCard(
+
+            "Erfasster Teeverbrauch",
+
+            formatOverallNumber(
+                stats.totalTea, 1
+            ) + " g"
+        ),
+
+        createStatCard(
+
+            "Probierte Tees",
+
+            formatOverallNumber(
+                stats.uniqueTeaCount
+            )
+        ),
+
+        createStatCard(
+
+            "Ø Wasser pro Verkostung",
+
+            stats.tastingCount > 0
+
+                ? formatOverallNumber(
+                    stats.averageWater
+                ) + " ml"
+
+                : "–"
+        ),
+
+        createStatCard(
+
+            "Ø Aufgüsse pro Verkostung",
+
+            stats.tastingCount > 0
+
+                ? formatOverallNumber(
+                    stats.averageInfusions, 1
+                )
+
+                : "–"
+        )
+    );
+
+    container.append(waterCard, grid);
 }
